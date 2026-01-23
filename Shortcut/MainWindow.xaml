@@ -1,0 +1,183 @@
+﻿<Window x:Class="Shortcut.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Shortcut"
+        xmlns:converters="clr-namespace:Shortcut.Converters"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:tb="http://www.hardcodet.net/taskbar"
+        mc:Ignorable="d"
+        Title="Shortcut Utility"
+        SizeToContent="WidthAndHeight" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        MinWidth="0" MinHeight="0"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal" 
+        TextOptions.TextRenderingMode="Auto"        
+        Background="{DynamicResource MaterialDesignPaper}"
+        FontFamily="{DynamicResource MaterialDesignFont}">
+    <Window.Resources>
+        <converters:KeysToStringConverter x:Key="KeysToStringConverter"/>
+    </Window.Resources>
+    <materialDesign:DialogHost Identifier="RootDialog" DialogTheme="Inherit">
+        <Grid Width="420" Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Tray Icon -->
+            <tb:TaskbarIcon
+                x:Name="MyNotifyIcon"
+                IconSource="/Shortcut;component/App.ico"
+                ToolTipText="Shortcut KeyMapper">
+                <tb:TaskbarIcon.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Show" Command="{Binding ShowWindowCommand}" />
+                        <MenuItem Header="Exit" Command="{Binding ExitApplicationCommand}" />
+                    </ContextMenu>
+                </tb:TaskbarIcon.ContextMenu>
+            </tb:TaskbarIcon>
+
+            <!-- Header / Toggle -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <TextBlock Text="Shortcut Mode" Style="{StaticResource MaterialDesignHeadline5TextBlock}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ToggleButton Style="{StaticResource MaterialDesignSwitchToggleButton}" 
+                              IsChecked="{Binding IsShortcutModeEnabled}" />
+            </StackPanel>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Batch Input Section -->
+            <Border Grid.Row="0" Background="#252525" BorderBrush="#555555" BorderThickness="1" CornerRadius="8" Padding="20" Margin="0,0,0,20">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <ScrollViewer Grid.Row="0" MaxHeight="250" VerticalScrollBarVisibility="Auto" Padding="0,0,8,0">
+                        <ItemsControl ItemsSource="{Binding InputRows}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,4" HorizontalAlignment="Stretch">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="1.3*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="1*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <!-- Input (Target) -->
+                                        <TextBox Grid.Column="0" 
+                                                 HorizontalAlignment="Stretch"
+                                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                 Height="40"
+                                                 VerticalContentAlignment="Center"
+                                                 Padding="8,0"
+                                                 Text="{Binding TargetDisplay, Mode=OneWay}"
+                                                 materialDesign:HintAssist.Hint="Action"
+                                                 IsReadOnly="True"
+                                                 PreviewKeyDown="InputBox_PreviewKeyDown"
+                                                 Tag="Target"
+                                                 Margin="5"/>
+
+                                        <!-- Arrow -->
+                                        <materialDesign:PackIcon Grid.Column="1" Kind="ArrowLeft" VerticalAlignment="Center" Margin="0"/>
+
+                                        <!-- Trigger -->
+                                        <TextBox Grid.Column="2" 
+                                                 HorizontalAlignment="Stretch"
+                                                 Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                                 Height="40"
+                                                 MinWidth="80"
+                                                 VerticalContentAlignment="Center"
+                                                 Padding="8,0"
+                                                 Text="{Binding TriggerDisplay, Mode=OneWay}"
+                                                 materialDesign:HintAssist.Hint="Key"
+                                                 IsReadOnly="True"
+                                                 PreviewKeyDown="InputBox_PreviewKeyDown"
+                                                 Tag="Trigger"
+                                                 Margin="5"/>
+
+                                        <!-- Remove Button -->
+                                        <Button Grid.Column="3"
+                                                Style="{StaticResource MaterialDesignIconForegroundButton}"
+                                                Command="{Binding DataContext.RemoveInputRowCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip="Remove Row"
+                                                Margin="0">
+                                            <materialDesign:PackIcon Kind="Close" />
+                                        </Button>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,16,0,0">
+                         <Button Command="{Binding AddInputRowCommand}" Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}" ToolTip="Add New Row" Margin="0,0,16,0" VerticalAlignment="Center">
+                             <materialDesign:PackIcon Kind="Plus" />
+                         </Button>
+                         <Button Command="{Binding ClearAllInputsCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" Content="CLEAR ALL" Margin="0,0,8,0"/>
+                         <Button Command="{Binding SaveAllCommand}" Style="{StaticResource MaterialDesignRaisedButton}" Content="SAVE ALL" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Mappings List -->
+            <Border Grid.Row="1" Background="{StaticResource MaterialDesignPaper}" BorderBrush="#555555" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,8">
+                <Grid HorizontalAlignment="Stretch">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <DataGrid ItemsSource="{Binding Mappings}" 
+                              SelectedItem="{Binding SelectedMapping}"
+                              AutoGenerateColumns="False" 
+                              CanUserAddRows="False"
+                              MaxHeight="200"
+                              ScrollViewer.VerticalScrollBarVisibility="Auto"
+                              ScrollViewer.CanContentScroll="True"
+                              materialDesign:DataGridAssist.ColumnHeaderPadding="8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Key" Binding="{Binding TriggerKey, Mode=OneWay, StringFormat={}{0}}" Width="80" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Action" Binding="{Binding ActionSummary}" Width="*" IsReadOnly="True"/>
+                            <DataGridTemplateColumn Width="Auto">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Style="{StaticResource MaterialDesignFlatButton}"
+                                                Command="{Binding DataContext.RemoveItemCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                                CommandParameter="{Binding}"
+                                                ToolTip="Remove this shortcut"
+                                                Padding="4"
+                                                Height="24"
+                                                Width="24">
+                                            <materialDesign:PackIcon Kind="TrashCan" Width="16" Height="16"/>
+                                        </Button>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Command="{Binding DeleteAllCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" Content="Delete All" Foreground="Red" BorderBrush="Red" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+    </materialDesign:DialogHost>
+</Window>

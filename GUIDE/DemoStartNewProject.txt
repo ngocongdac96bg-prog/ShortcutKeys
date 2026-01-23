@@ -1,0 +1,117 @@
+//==============================================================================================Promt Start Agent
+
+Đọc STARTER.md → Điền about.md
+
+Viết promt chat với Google Anti-Grativy
+
+Bắt đầu dự án:
+@STARTER.md @.agent/workflow.md
+Tôi muốn xây dựng dự án mới.
+
+**1. Thông tin cơ bản:**
+- Tên dự án: [ĐIỀN TÊN DỰ ÁN]
+- Mục tiêu chính: [MÔ TẢ MỤC TIÊU NGẮN GỌN]
+
+**2. Danh sách tính năng chi tiết:**
+- [Tính năng A: Mô tả logic, ví dụ Login, Phân quyền...]
+- [Tính năng B: Mô tả logic, ví dụ Báo cáo, Thống kê...]
+- [Tính năng C: Mô tả logic...]
+
+**3. Yêu cầu kỹ thuật/Giao diện:**
+- [Tech stack: Ví dụ React, .NET 8, Python...]
+- [Giao diện: Ví dụ Dark mode, Mobile first...]
+
+Hãy đóng vai BA/Tech Lead thực hiện Phase 0: Phân tích và tạo tài liệu trong docs/.
+
+
+Sau restart/session mới:
+"Đọc context.md và tiếp tục"
+Làm task tiếp theo:
+
+"Tiếp tục"
+
+//==============================================================================================Start project
+
+@STARTER.md @.agent/workflow.md
+
+Tôi muốn xây dựng dự án **WPF Smart Image Tool** với các yêu cầu tổng hợp và hiệu chỉnh mới nhất như sau:
+
+**1. Yêu cầu Kỹ thuật & Cấu trúc:**
+- **Tech stack**: WPF (.NET 8), mô hình MVVM (CommunityToolkit.Mvvm).
+- **Thư viện UI**: Sử dụng **MaterialDesignInXaml**.
+- **Theme**: Bắt buộc **Dark Mode** 100%.
+- **Navigation**: Bỏ Dashboard và Settings. Chỉ giữ 2 menu: "Duplicate Finder" (Mặc định) và "OCR Tool".
+
+**2. Yêu cầu Giao diện (UI Polish & Neon Style):**
+- **Màu sắc High-Contrast:**
+  - **Status Text ("Scanning...", "Extracting..."):** Màu **Xanh Ngọc/Cyan (#64FFDA)**.
+  - **Progress Percent (%):** Màu **Hồng Neon (#FF4081)**, kích thước lớn, in đậm (Bold).
+- **Input/Output Field:**
+  - Tắt `IsFloating="False"` (Placeholder nằm chìm).
+  - **Quan trọng:** Với các TextBox chỉ đọc (ReadOnly), bắt buộc chỉnh `Opacity="1"` và màu chữ sáng (White/Light Grey) để không bị mờ đục.
+- **List Item (Kết quả):**
+  - Style Compact (Padding nhỏ). Format tên hiển thị: `[Folder Cha] / [Tên File]`.
+  - Empty State: Dùng Visibility Converter để ẩn/hiện thông minh, không để chữ "No results" đè lên list.
+
+**3. Tính năng Duplicate Finder (Lọc trùng ảnh):**
+- **Input:** Hỗ trợ Multi-Select folder và Drag & Drop nhiều folder từ Windows Explorer.
+- **Hiển thị nhãn (Label Fix):** Tuyệt đối không dùng chữ "Originals" hay "Main". Nhãn của ảnh gốc phải hiển thị theo format: **[Tên Folder chứa ảnh đó] : [Tên File]**.
+- **Output Logic:**
+  - Tạo Folder con theo tên folder nguồn tại Folder Đích.
+  - Bên trong phân loại vào: `Originals` (Luôn có) và `Duplicates` (**Chỉ tạo khi thực sự có ảnh trùng**).
+
+**4. Tính năng OCR Tool (Trích xuất chữ):**
+- **Input:** Multi-Select và Drag & Drop tương tự Duplicate Finder.
+- **Engine:** Sử dụng **Windows.Media.Ocr** (Native API) để nhận diện tiếng Việt tốt nhất.
+- **Output Logic:** Tự động tạo Folder con trùng tên Folder nguồn trong Folder Đích. Xuất mỗi ảnh thành 1 file .txt tương ứng.
+
+**5. Quy tắc vận hành Agent:**
+- Luôn tự động thực thi lệnh terminal và ghi file (Always allow).
+- Không tự động mở tab file sau khi tạo hoặc chỉnh sửa code để giữ không gian làm việc sạch sẽ.
+
+Hãy bắt đầu khởi tạo dự án và cập nhật các tài liệu thiết kế theo đúng các yêu cầu trên.
+
+
+//==============================================================================================
+
+@context.md @docs/task-queue.md @docs/ui-specs.md
+
+Hãy tổng hợp lại toàn bộ tiến độ đã thực hiện và trạng thái hiện tại của dự án để chuẩn bị cho buổi làm việc tiếp theo. 
+
+**Nhiệm vụ của bạn:**
+1. **Cập nhật Context:** Ghi lại các thay đổi quan trọng đã hoàn thành vào @context.md
+2. **Cập nhật Task Queue:** Rà soát @task-queue.md, đánh dấu hoàn thành (Done) cho các phần UI Polish và Logic Batch Processing.
+3. **Ghi chú tồn đọng:** Liệt kê các phần việc còn dở dang hoặc các tính năng dự kiến làm tiếp theo để hôm sau tôi chỉ cần ra lệnh "Tiếp tục công việc".
+4. **Trạng thái Code:** Đảm bảo toàn bộ code hiện tại không có lỗi compile và đã được lưu đúng cấu trúc MVVM.
+
+Hãy thực hiện tổng hợp và phản hồi tóm tắt cho tôi.
+
+//==============================================================================================
+
+Trường hợp 1: Kiểm tra tiến độ (Khi dự án đang dang dở)
+
+@context.md @docs/task-queue.md @docs/ui-specs.md
+
+Hãy rà soát lại toàn bộ tiến độ của dự án dựa trên các tệp tài liệu được cung cấp.
+
+**Nhiệm vụ của bạn:**
+1. **Kiểm tra bối cảnh:** Xác nhận lại các quy chuẩn quan trọng đã lưu.
+2. **Xác định trạng thái:** Cho tôi biết chúng ta đã hoàn thành đến task nào trong @docs/task-queue.md.
+3. **Đề xuất:** Task nào đang nằm ở đầu danh sách "Next Steps" hoặc đang làm dở? Hãy tóm tắt ngắn gọn và hỏi tôi xem có muốn bắt đầu thực hiện task đó ngay bây giờ không.
+
+Hãy phản hồi tóm tắt và ngắn gọn.
+
+//==============================================================================================
+
+Trường hợp 2: Dự án đã hoàn thành (Hỏi ý kiến phát triển tiếp)
+
+@context.md @docs/task-queue.md @docs/ui-specs.md
+
+Tôi thấy các task chính trong @docs/task-queue.md đã được đánh dấu hoàn tất (Done). 
+
+**Nhiệm vụ của bạn:**
+1. **Xác nhận:** Hãy rà soát lại toàn bộ mã nguồn và tài liệu một lần cuối để đảm bảo mọi tính năng đều hoạt động hoàn hảo và đúng quy chuẩn đã đặt ra.
+2. **Phân tích:** Dựa trên bối cảnh hiện tại của project, hãy đề xuất 3-5 tính năng mới hoặc hướng phát triển cao cấp hơn v.v.
+3. **Tham vấn:** Hãy liệt kê các gợi ý đó và hỏi tôi xem tôi muốn phát triển dự án theo hướng nào tiếp theo hoặc tôi có yêu cầu chỉnh sửa đặc biệt nào khác không.
+
+Hãy phản hồi theo phong cách đối tác tư vấn chuyên nghiệp.
